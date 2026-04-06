@@ -1,0 +1,62 @@
+# Binaries and executables
+/mm-toolbox
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+.env
+.env*
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Research data and temporary files
+*.json
+*.jsonl
+*.ndjson
+*.csv
+*.txt
+*.txtt
+*.log
+.curl.txt
+delme*
+output*
+label-studio-export-*
+abel-studio-export-*
+mycookie*
+vertex-ai-import-example.jsonl
+to-merge.jsonl
+users-for-survey.*
+users-logins-for-surevey.csv
+clickhouse-script.sql
+
+# Exceptions: Keep important markdown and documentation
+!README.md
+!README_AI_RAG.md
+!docs/**
+!index.md
