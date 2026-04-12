@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 func TestTableStorage_Write(t *testing.T) {

@@ -10,8 +10,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"github.com/subosito/gotenv"
-	"mattermost-chat-research.kepkin.github.com/pkg/curlparser"
-	mm "mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/curlparser"
+	mm "github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 var rootCmd = &cobra.Command{

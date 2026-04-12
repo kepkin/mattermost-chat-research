@@ -1,12 +1,11 @@
 package main
 
 import (
-	"encoding/json"
 	"io"
 	"strings"
 
 	"github.com/mattermost/mattermost/server/public/model"
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 var Formatter mm.Formatter
@@ -16,17 +15,12 @@ func init() {
 }
 
 type Object struct {
-	Id         string `json:"id"`
-	CreateAt   int64  `json:"create_at"`
-	Message    string `json:"message"`
-	FullText   string `json:"full_text"`
-	ReplyCount int64  `json:"reply_count"`
-	CategoryL0 string `json:"category_l0,omitempty"`
-	CategoryL1 string `json:"category_l1,omitempty"`
-
-	level int
-
-	Parts []Parts `json:"parts"`
+	Id         string
+	Message    string
+	CategoryL0 string
+	CategoryL1 string
+	level      int
+	Parts      []Parts
 }
 
 type Parts struct {
@@ -49,9 +43,7 @@ type MyFormatter struct{}
 
 func (f *MyFormatter) Write(data []mm.StoredMMPost, w io.Writer) error {
 	obj := Object{
-		Id:         data[0].Id,
-		CreateAt:   data[0].CreateAt,
-		ReplyCount: int64(len(data) - 1),
+		Id: data[0].Id,
 	}
 
 	for _, d := range data {
@@ -83,22 +75,19 @@ func (f *MyFormatter) Write(data []mm.StoredMMPost, w io.Writer) error {
 			}
 		}
 		obj.Parts = append(obj.Parts, parts)
-		obj.FullText += strings.ToUpper(parts.Role) + ":\n" + parts.Message + "\n\n"
 	}
 
-	resvJson, err := json.Marshal(obj)
-	if err != nil {
-		return err
+	var conversation strings.Builder
+	for _, p := range obj.Parts {
+		conversation.WriteString(p.Role)
+		conversation.WriteString(":\n")
+		conversation.WriteString(p.Message)
+		conversation.WriteString("\n")
 	}
 
-	_, err = w.Write(resvJson)
-	if err != nil {
-		return err
-	}
+	yamlData := NewDataFromPost(data[0].MMPost, conversation.String())
+	yamlData.Metadata.SubtenoCategory["l0"] = obj.CategoryL0
+	yamlData.Metadata.SubtenoCategory["l1"] = obj.CategoryL1
 
-	_, err = w.Write([]byte("\n"))
-	if err != nil {
-		return err
-	}
-	return nil
+	return saveYaml(obj.Id, yamlData, "./data")
 }

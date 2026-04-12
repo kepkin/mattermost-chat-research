@@ -5,8 +5,8 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
-	pkg "mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
+	pkg "github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 var getThreadOutFormat string

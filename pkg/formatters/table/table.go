@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 type PostMapper func(mm.StoredMMPost) []string

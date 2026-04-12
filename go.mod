@@ -1,4 +1,4 @@
-module mattermost-chat-research.kepkin.github.com
+module github.com/kepkin/mattermost-chat-research
 
 go 1.26
 

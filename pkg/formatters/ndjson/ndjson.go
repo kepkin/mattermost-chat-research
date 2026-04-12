@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"io"
 
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 type NDJsonStorage struct{}

@@ -7,9 +7,9 @@ import (
 	"plugin"
 
 	"gopkg.in/yaml.v3"
-	"mattermost-chat-research.kepkin.github.com/pkg/formatters/ndjson"
-	"mattermost-chat-research.kepkin.github.com/pkg/formatters/table"
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/formatters/ndjson"
+	"github.com/kepkin/mattermost-chat-research/pkg/formatters/table"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 type ToolboxConfig struct {

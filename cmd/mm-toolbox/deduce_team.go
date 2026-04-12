@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"mattermost-chat-research.kepkin.github.com/pkg/mm"
+	"github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 func DeduceTeamID(ctx context.Context, cl mm.Client) (string, error) {

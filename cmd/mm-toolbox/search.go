@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	pkg "mattermost-chat-research.kepkin.github.com/pkg/mm"
+	pkg "github.com/kepkin/mattermost-chat-research/pkg/mm"
 )
 
 var searchCmd = &cobra.Command{
